@@ -141,7 +141,7 @@ button { cursor: pointer; }
   .main-nav li { border-bottom: 1px solid var(--hair); }
   .main-nav a { font-family: var(--f-display); font-size: clamp(2.2rem, 9vw, 3.2rem); font-weight: 500; letter-spacing: 0; text-transform: none; padding: 1rem 0; }
   .main-nav a::after { display: none; }
-  .menu-open .site-header { background: transparent; color: var(--navy); box-shadow: none; }
+  .menu-open .site-header { background: transparent; color: var(--navy); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } /* bộ lọc mờ làm menu bị nhốt trong thanh đầu trang */
 }
 
 /* ---------- Hero ---------- */
@@ -633,3 +633,18 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); backgr
 .form-card h3, .form-card h4, .form-card p, .form-card p strong, .form-card label { color: var(--navy); }
 .form-card .error { color: #a3123f; }
 .form-card .field:focus-within label { color: #a3123f; }
+
+/* Lối sang trang Giỏ hàng */
+.to-stock { margin-top: 2.4rem; padding: 1.6rem 0; border-block: 1px solid var(--navy); display: flex; align-items: center; justify-content: space-between; gap: 1.4rem 3rem; flex-wrap: wrap; }
+.to-stock p { font-family: var(--f-display); font-weight: 500; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); line-height: 1.25; max-width: 26em; text-wrap: balance; }
+@media (max-width: 1180px) { .has-motion .menu-open .main-nav li:nth-child(7) { transition-delay: .48s; } }
+/* Menu 7 mục: giữ một dòng trên màn hình vừa */
+.main-nav a, .header-cta { white-space: nowrap; }
+@media (min-width: 1181px) and (max-width: 1720px) {
+  .header-inner { grid-template-columns: auto 1fr auto; }
+  .main-nav { justify-self: center; }
+  .main-nav ul { gap: clamp(.9rem, 1.5vw, 1.5rem); }
+  .main-nav a { letter-spacing: .06em; }
+  .wordmark b { font-size: 1.3rem; letter-spacing: .14em; }
+  .header-cta { padding-inline: 1.2rem; letter-spacing: .06em; }
+}
