@@ -5,7 +5,7 @@
 .gh-top .display { font-size: clamp(2.4rem, 1.6rem + 3vw, 4.4rem); line-height: 1.04; }
 .gh-map { padding-bottom: var(--section); scroll-margin-top: 60px; }
 
-.gh-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--navy); border-bottom: 0; }
+.gh-tabs { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--navy); border-bottom: 0; }
 .gh-tabs button { min-height: 76px; padding: .8rem 1.2rem; border: 0; border-left: 1px solid var(--navy); background: var(--white); text-align: left; transition: background-color .3s, color .3s; }
 .gh-tabs button:first-child { border-left: 0; }
 .gh-tabs b { display: block; font-family: var(--f-display); font-weight: 600; font-size: clamp(1.35rem, 1rem + 1.2vw, 2rem); line-height: 1.1; }
@@ -119,3 +119,4 @@
   .gh-q-line .pill { padding-inline: 1.2rem; }
   .bt-out th, .bt-out td { padding-right: .6rem; }
 }
+.footer-brand .footer-name { font-style: normal; font-weight: 600; margin-bottom: .6rem; }

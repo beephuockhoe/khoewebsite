@@ -648,3 +648,7 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); backgr
   .wordmark b { font-size: 1.3rem; letter-spacing: .14em; }
   .header-cta { padding-inline: 1.2rem; letter-spacing: .06em; }
 }
+
+/* Lối sang dự án khác, tách khỏi menu của dự án đang xem */
+.footer-other { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin-top: 2.5rem; padding: 1.1rem 0; border-top: 1px solid var(--hair); }
+.footer-other a { font-family: var(--f-display); font-weight: 600; font-size: 1.6rem; line-height: 1.2; padding: .5rem 0; }

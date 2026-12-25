@@ -1,6 +1,9 @@
-/* Giỏ hàng: bản đồ căn (canvas) + danh sách Hóc Môn + bảng tính thanh toán */
+/* Dùng chung cho gio-hang.html (Cần Giờ) và hoc-mon.html (Hóc Môn), phân biệt bằng data-project ở thẻ body */
 (function () {
   'use strict';
+  var isHM = document.body.dataset.project === 'hm', ps = new URLSearchParams(location.search);
+  /* Đường dẫn cũ tới Hóc Môn trên trang Cần Giờ */
+  if (!isHM && (ps.get('khu') === 'h' || location.hash === '#hoc-mon')) { location.replace('hoc-mon.html' + (ps.get('can') ? '?can=' + encodeURIComponent(ps.get('can')) : '')); return; }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -202,7 +205,7 @@
     var ex = Z.units.filter(function (u) { return u.q === q; }), all = ex.concat(Z.units.filter(function (u) { return u.q !== q && u.q.indexOf(q) === 0; }));
     if (run && (ex.length === 1 || all.length === 1)) { go(all[0]); return; }
     if (!all.length) {
-      var p = document.createElement('p'); p.textContent = q.length < 2 ? '' : 'Không thấy mã này ở ' + Z.name + '. Hãy thử khu khác hoặc nhắn tôi.'; box.appendChild(p); return;
+      var p = document.createElement('p'); p.textContent = q.length < 2 ? '' : 'Không thấy mã này ở ' + Z.name + (isHM ? '. Hãy nhắn tôi để kiểm tra.' : '. Hãy thử khu khác hoặc nhắn tôi.'); box.appendChild(p); return;
     }
     all.slice(0, 8).forEach(function (u) { var b = document.createElement('button'); b.type = 'button'; b.textContent = u.t; b.addEventListener('click', function () { $('#gh-q').value = u.t; box.textContent = ''; go(u); }); box.appendChild(b); });
     if (all.length > 8) { var m = document.createElement('p'); m.textContent = 'và ' + num(all.length - 8) + ' căn khác, gõ thêm số để thu hẹp.'; box.appendChild(m); }
@@ -211,7 +214,7 @@
   $('#gh-search').addEventListener('submit', function (e) { e.preventDefault(); find(true); });
 
   /* ---------- Danh sách Hóc Môn ---------- */
-  fetch(ZONES.h.data).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+  if (isHM) fetch(ZONES.h.data).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     var us = parse(d), box = $('#hm-groups');
     HM.forEach(function (t, i) {
       var a = document.createElement('article'), l = document.createElement('div'), h = document.createElement('h3'), f = document.createElement('p'), list = document.createElement('div'), mine = us.filter(function (u) { return u.c === i; });
@@ -275,7 +278,7 @@
     $('#bt-note').textContent = 'Số tạm tính, làm tròn. Chưa gồm ưu đãi riêng của từng căn hoặc hạng thành viên. ' +
       (kind === 'cg' ? 'Một số quỹ căn có lịch trả nhanh hơn. ' : kind === 'gx' ? 'Tiền xây tính theo 8,5 triệu/m² sàn, mốc trả tính từ ngày Chủ đầu tư ký hợp đồng. ' : '') +
       (plan === 'loan' ? 'Hết 18 tháng, lãi suất theo ngân hàng. Khoản vay cần ngân hàng xét duyệt. ' : '') + 'Con số chính thức theo Chủ đầu tư và hợp đồng.';
-    lastText = 'Chào anh Khỏe, nhờ anh kiểm tra bảng tính' + (unit ? ' căn ' + unit : '') + ':\n' + $('#bt-kind').selectedOptions[0].text + ', ' + num(area) + ' m² đất, giá ' + num(price, 3) + ' tỷ (' + $('#bt-tax').selectedOptions[0].text.toLowerCase().replace('vat', 'VAT') + ')\n' + { std: 'Trả theo tiến độ', fast: 'Trả sớm', loan: 'Vay 70%' }[plan] + ', tổng tạm tính ' + mon(q.total) + '\n' + txt.join('\n');
+    lastText = 'Chào anh Khỏe, nhờ anh kiểm tra bảng tính' + (unit ? ' căn ' + unit : '') + ':\n' + (isHM ? 'Saigon Park Hóc Môn, ' : 'Green Paradise ') + $('#bt-kind').selectedOptions[0].text + ', ' + num(area) + ' m² đất, giá ' + num(price, 3) + ' tỷ (' + $('#bt-tax').selectedOptions[0].text.toLowerCase().replace('vat', 'VAT') + ')\n' + { std: 'Trả theo tiến độ', fast: 'Trả sớm', loan: 'Vay 70%' }[plan] + ', tổng tạm tính ' + mon(q.total) + '\n' + txt.join('\n');
   }
   f.addEventListener('input', calc); f.addEventListener('change', calc);
   $('#bt-price').addEventListener('input', function () { unit = ''; });
@@ -288,7 +291,7 @@
   }
   calc();
 
-  /* Mở đúng khu / căn khi vào bằng đường dẫn, ví dụ gio-hang.html?khu=h&can=AS79-18 */
-  var ps = new URLSearchParams(location.search), z0 = ZONES[ps.get('khu')] ? ps.get('khu') : 'a', c0 = norm(ps.get('can') || '');
+  /* Mở đúng khu / căn khi vào bằng đường dẫn, ví dụ gio-hang.html?khu=b&can=VN48-720 hoặc hoc-mon.html?can=AS79-18 */
+  var z0 = isHM ? 'h' : ps.get('khu') === 'b' ? 'b' : 'a', c0 = norm(ps.get('can') || '');
   open(z0, c0 ? function () { var u = Z.units.filter(function (v) { return v.q === c0; })[0]; if (u) go(u); } : null);
 })();
